@@ -1,0 +1,18 @@
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/fira-code/400.css';
+/* Atualizado aqui! */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    @apply bg-dracula-bg text-dracula-fg font-sans antialiased selection:bg-dracula-purple selection:text-dracula-bg;
+    overflow-x: hidden;
+}
