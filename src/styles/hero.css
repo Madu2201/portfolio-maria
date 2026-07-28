@@ -62,7 +62,7 @@
         }
 
         .hero-socials {
-            @apply w-full justify-start;
+            @apply w-full justify-center;
         }
     }
 }
