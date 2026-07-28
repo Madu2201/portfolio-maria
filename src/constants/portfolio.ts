@@ -5,12 +5,11 @@ export const PERSONAL_INFO = {
     role: "Desenvolvedora Front-end & Estudante de ADS",
     about: "Estudante de Análise e Desenvolvimento de Sistemas (ADS), determinada e apaixonada por tecnologia. Possuo boa comunicação, capacidade de organização e facilidade para aprender novas ferramentas. Busco aplicar meus conhecimentos técnicos, contribuir com soluções inovadoras e evoluir como desenvolvedora.",
     email: "dudacsantos450@gmail.com",
-    location: "Rio de Janeiro/RJ",
+    location: "Penha - Rio de Janeiro/RJ",
 };
 
 export const SKILLS = [
-    "HTML", "CSS", "JavaScript", "TypeScript", "React Native", "PHP",
-    "Tailwind CSS", "Bootstrap", "MySQL", "Git & GitHub", "SCRUM"
+    "HTML", "CSS", "JavaScript", "TypeScript", "React Native", "PHP", "MySQL", "Expo SDK","React", "Vite", "Tailwind CSS", "Bootstrap", "MySQL", "Git & GitHub", "SCRUM"
 ];
 
 export const PROJECTS: Project[] = [
@@ -29,7 +28,7 @@ export const PROJECTS: Project[] = [
     {
         title: "GameSuam (Web)",
         description: "Projeto acadêmico de gamificação da pesquisa institucional CPA para a UNISUAM, tornando a experiência interativa.",
-        role: "Responsável pelo Frontend, prototipagem, animações e boas práticas.",
+        role: "Responsável pelo Frontend, animações e boas práticas.",
         technologies: ["HTML", "Tailwind", "JavaScript", "PHP", "PostgreSQL"]
     }
 ];
