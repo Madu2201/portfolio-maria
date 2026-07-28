@@ -55,17 +55,17 @@
     }
 
     .main-content {
-        @apply px-4 sm:px-6 md:px-12 max-w-6xl mx-auto pt-24 sm:pt-32 pb-20 sm:pb-24 space-y-20 sm:space-y-32;
+        @apply px-3 sm:px-6 md:px-12 max-w-6xl mx-auto pt-24 sm:pt-32 pb-16 sm:pb-24 space-y-16 sm:space-y-32;
         position: relative;
         z-index: 1;
     }
 
     .section-title-container {
-        @apply flex items-center gap-3 sm:gap-4 mb-8 sm:mb-12 flex-wrap;
+        @apply flex items-center gap-2 sm:gap-4 mb-7 sm:mb-12 flex-wrap;
     }
 
     .section-title {
-        @apply text-2xl sm:text-3xl font-bold;
+        @apply text-xl sm:text-3xl font-bold;
     }
 
     .section-divider {
@@ -73,19 +73,19 @@
     }
 
     .header-nav {
-        @apply fixed top-0 w-full z-50 backdrop-blur-md bg-dracula-bg/80 border-b border-dracula-current px-4 sm:px-6 py-4;
+        @apply fixed top-0 w-full z-50 backdrop-blur-md bg-dracula-bg/80 border-b border-dracula-current px-3 sm:px-6 py-3 sm:py-4;
     }
 
     .header-container {
-        @apply max-w-6xl mx-auto flex justify-between items-center gap-3 flex-wrap;
+        @apply max-w-6xl mx-auto flex justify-between items-center gap-2 flex-wrap;
     }
 
     .header-logo {
-        @apply font-mono text-dracula-cyan font-bold text-lg sm:text-xl;
+        @apply font-mono text-dracula-cyan font-bold text-base sm:text-xl;
     }
 
     .header-links {
-        @apply flex flex-wrap items-center justify-end gap-3 sm:gap-6 font-mono text-xs sm:text-sm;
+        @apply flex flex-wrap items-center justify-end gap-2 sm:gap-6 font-mono text-[0.7rem] sm:text-sm;
     }
 
     .header-link-pink {
@@ -105,15 +105,15 @@
     }
 
     .btn-primary {
-        @apply flex items-center justify-center gap-2 bg-dracula-purple hover:bg-dracula-purple/80 text-dracula-bg font-bold px-6 py-3 rounded-lg transition-transform hover:scale-105 shadow-lg shadow-dracula-purple/20 w-full sm:w-auto;
+        @apply flex items-center justify-center gap-2 bg-dracula-purple hover:bg-dracula-purple/80 text-dracula-bg font-bold px-5 py-3 rounded-lg transition-transform hover:scale-105 shadow-lg shadow-dracula-purple/20 w-full sm:w-auto;
     }
 
     .hero-socials {
-        @apply flex flex-wrap gap-3 items-center;
+        @apply flex flex-wrap gap-2.5 sm:gap-3 items-center;
     }
 
     .hero-social-link {
-        @apply flex h-11 w-11 items-center justify-center rounded-full border border-dracula-comment/20 bg-dracula-current/40 text-dracula-comment shadow-sm transition-all hover:-translate-y-0.5 hover:border-dracula-cyan hover:text-dracula-cyan;
+        @apply flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-dracula-comment/20 bg-dracula-current/40 text-dracula-comment shadow-sm transition-all hover:-translate-y-0.5 hover:border-dracula-cyan hover:text-dracula-cyan;
     }
 
     .hero-chevron {
@@ -122,5 +122,27 @@
 
     .hero-chevron.open {
         @apply rotate-180;
+    }
+
+    @media (max-width: 480px) {
+        .app-wrapper::before {
+            inset: -6% -10% auto;
+            height: 24rem;
+            background-size: 70px 70px;
+            opacity: 0.18;
+        }
+
+        .main-content {
+            @apply px-2.5 pt-20 pb-14 space-y-14;
+        }
+
+        .header-container {
+            justify-content: center;
+        }
+
+        .header-links {
+            justify-content: center;
+            width: 100%;
+        }
     }
 }

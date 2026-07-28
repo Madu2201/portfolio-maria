@@ -2,6 +2,7 @@
 @import '@fontsource/poppins/600.css';
 @import '@fontsource/poppins/700.css';
 @import '@fontsource/fira-code/400.css';
+
 @import './base.css';
 @import './layout.css';
 @import './hero.css';

@@ -1,6 +1,6 @@
 @layer components {
     .exp-list {
-        @apply space-y-10 sm:space-y-12 border-l-2 border-dracula-current pl-5 sm:pl-6 ml-2 sm:ml-4;
+        @apply space-y-8 sm:space-y-12 border-l-2 border-dracula-current pl-4 sm:pl-6 ml-2 sm:ml-4;
     }
 
     .exp-item {
@@ -8,15 +8,15 @@
     }
 
     .exp-dot {
-        @apply absolute -left-[29px] sm:-left-[35px] top-1 h-5 w-5 rounded-full bg-dracula-bg border-4 border-dracula-green;
+        @apply absolute -left-[23px] sm:-left-[35px] top-1 h-4 w-4 sm:h-5 sm:w-5 rounded-full bg-dracula-bg border-4 border-dracula-green;
     }
 
     .exp-role {
-        @apply text-xl font-bold text-dracula-fg;
+        @apply text-lg sm:text-xl font-bold text-dracula-fg;
     }
 
     .exp-company {
-        @apply text-dracula-cyan font-mono text-sm mb-4;
+        @apply text-dracula-cyan font-mono text-sm mb-3 sm:mb-4;
     }
 
     .exp-period {
@@ -24,6 +24,6 @@
     }
 
     .exp-desc {
-        @apply list-disc list-inside space-y-2 text-dracula-fg/80 text-sm;
+        @apply list-disc list-inside space-y-2 text-dracula-fg/80 text-sm leading-relaxed;
     }
 }

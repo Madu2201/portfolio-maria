@@ -1,50 +1,60 @@
 @layer components {
     .hero-section {
-        @apply min-h-[70vh] flex flex-col justify-center py-8 sm:py-0;
+        @apply min-h-[70vh] flex flex-col justify-center py-4 sm:py-0;
     }
 
     .hero-shell {
         position: relative;
         overflow: hidden;
-        padding: 2.25rem 0;
+        padding: 1.5rem 0 1rem;
         background: transparent;
     }
 
     .hero-greeting {
-        @apply font-mono text-sm sm:text-base text-dracula-green mb-4;
+        @apply font-mono text-xs sm:text-base text-dracula-green mb-3 sm:mb-4;
     }
 
     .hero-title {
-        @apply text-4xl sm:text-5xl md:text-7xl font-bold mb-4 text-dracula-fg;
+        @apply text-[2.2rem] sm:text-5xl md:text-7xl font-bold mb-3 text-dracula-fg leading-tight;
         text-shadow: 0 0 24px rgba(139, 233, 253, 0.18);
     }
 
     .hero-subtitle {
-        @apply text-2xl sm:text-3xl md:text-5xl font-bold text-dracula-comment mb-6 sm:mb-8;
+        @apply text-xl sm:text-3xl md:text-5xl font-bold text-dracula-comment mb-5 sm:mb-8 leading-tight;
     }
 
     .hero-description {
-        @apply max-w-2xl text-base sm:text-lg text-dracula-fg/80 leading-relaxed mb-4;
+        @apply max-w-2xl text-sm sm:text-lg text-dracula-fg/80 leading-relaxed mb-4;
     }
 
     .hero-location {
-        @apply mb-10 inline-flex items-center gap-2 rounded-full border border-dracula-current/50 bg-dracula-current/20 px-4 py-2 text-sm text-dracula-cyan;
+        @apply mb-8 sm:mb-10 inline-flex items-center gap-2 rounded-full border border-dracula-current/50 bg-dracula-current/20 px-3 py-2 text-xs sm:text-sm text-dracula-cyan;
         backdrop-filter: blur(10px);
     }
 
     .hero-actions {
-        @apply flex flex-col items-start gap-4 mb-6 sm:flex-row sm:items-center sm:flex-wrap;
+        @apply flex flex-col items-stretch gap-4 mb-5 sm:flex-row sm:items-center sm:flex-wrap;
     }
 
     .hero-contact-panel {
-        @apply flex flex-col gap-3 w-full sm:flex-row sm:flex-wrap max-w-3xl rounded-2xl border border-dracula-current/60 bg-dracula-current/25 p-4 shadow-lg shadow-dracula-purple/10;
+        @apply flex flex-col gap-2.5 w-full sm:flex-row sm:flex-wrap max-w-3xl rounded-2xl border border-dracula-current/60 bg-dracula-current/25 p-3 sm:p-4 shadow-lg shadow-dracula-purple/10;
     }
 
     .hero-contact-pill {
-        @apply inline-flex w-full items-center justify-start gap-2 rounded-full border border-dracula-current/60 bg-dracula-current/40 px-4 py-2 text-sm text-dracula-fg/90 transition-all hover:-translate-y-0.5 hover:border-dracula-pink hover:text-dracula-pink sm:w-auto;
+        @apply inline-flex w-full items-center justify-start gap-2 rounded-full border border-dracula-current/60 bg-dracula-current/40 px-3 py-2 text-xs sm:text-sm text-dracula-fg/90 transition-all hover:-translate-y-0.5 hover:border-dracula-pink hover:text-dracula-pink sm:w-auto;
     }
 
     .hero-contact-pill-static {
         @apply cursor-default;
+    }
+
+    @media (max-width: 480px) {
+        .hero-actions {
+            @apply items-stretch;
+        }
+
+        .hero-socials {
+            @apply w-full justify-start;
+        }
     }
 }

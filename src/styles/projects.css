@@ -1,24 +1,24 @@
 @layer components {
     .projects-grid {
-        @apply grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8;
+        @apply grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8;
     }
 
     .card-project {
-        @apply bg-dracula-current/40 border border-dracula-current rounded-xl p-5 sm:p-6 hover:-translate-y-2 transition-transform duration-300 hover:shadow-xl hover:shadow-dracula-purple/10 flex flex-col;
+        @apply bg-dracula-current/40 border border-dracula-current rounded-xl p-4 sm:p-6 hover:-translate-y-2 transition-transform duration-300 hover:shadow-xl hover:shadow-dracula-purple/10 flex flex-col;
         background: linear-gradient(135deg, rgba(68, 71, 90, 0.42), rgba(40, 42, 54, 0.78));
         backdrop-filter: blur(14px);
     }
 
     .card-title {
-        @apply text-xl font-bold text-dracula-pink mb-3;
+        @apply text-lg sm:text-xl font-bold text-dracula-pink mb-2 sm:mb-3;
     }
 
     .card-desc {
-        @apply text-dracula-fg/80 text-sm mb-4;
+        @apply text-dracula-fg/80 text-sm leading-relaxed mb-3 sm:mb-4;
     }
 
     .card-role-container {
-        @apply text-sm font-semibold text-dracula-comment mb-6;
+        @apply text-sm font-semibold text-dracula-comment mb-5 sm:mb-6;
     }
 
     .card-role {
@@ -30,6 +30,6 @@
     }
 
     .badge-tech {
-        @apply font-mono text-xs text-dracula-yellow bg-dracula-bg px-2 py-1 rounded;
+        @apply font-mono text-[11px] sm:text-xs text-dracula-yellow bg-dracula-bg px-2 py-1 rounded;
     }
 }
