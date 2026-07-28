@@ -7,11 +7,213 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Variáveis baseadas no Dracula Theme */
+:root {
+    --dracula-bg: #282a36;
+    --dracula-current: #44475a;
+    --dracula-fg: #f8f8f2;
+    --dracula-comment: #6272a4;
+    --dracula-cyan: #8be9fd;
+    --dracula-green: #50fa7b;
+    --dracula-pink: #ff79c6;
+    --dracula-purple: #bd93f9;
+    --dracula-yellow: #f1fa8c;
+}
+
 html {
     scroll-behavior: smooth;
 }
 
 body {
-    @apply bg-dracula-bg text-dracula-fg font-sans antialiased selection:bg-dracula-purple selection:text-dracula-bg;
-    overflow-x: hidden;
+    @apply bg-dracula-bg text-dracula-fg font-sans antialiased overflow-x-hidden;
+}
+
+::selection {
+    @apply bg-dracula-pink text-white;
+}
+
+::-webkit-scrollbar {
+    @apply w-2;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-dracula-bg;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-dracula-current rounded-md;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-dracula-comment;
+}
+
+@layer components {
+
+    /* ================= APP & LAYOUT ================= */
+    .app-wrapper {
+        @apply min-h-screen selection:bg-dracula-pink selection:text-white;
+    }
+
+    .main-content {
+        @apply px-6 md:px-12 max-w-6xl mx-auto pt-32 pb-24 space-y-32;
+    }
+
+    .section-title-container {
+        @apply flex items-center gap-4 mb-12;
+    }
+
+    .section-title {
+        @apply text-3xl font-bold;
+    }
+
+    .section-divider {
+        @apply h-[1px] bg-dracula-current flex-grow ml-4;
+    }
+
+    /* ================= HEADER ================= */
+    .header-nav {
+        @apply fixed top-0 w-full z-50 backdrop-blur-md bg-dracula-bg/80 border-b border-dracula-current px-6 py-4;
+    }
+
+    .header-container {
+        @apply max-w-6xl mx-auto flex justify-between items-center;
+    }
+
+    .header-logo {
+        @apply font-mono text-dracula-cyan font-bold text-xl;
+    }
+
+    .header-links {
+        @apply hidden md:flex gap-6 font-mono text-sm;
+    }
+
+    .header-link-pink {
+        @apply hover:text-dracula-pink transition-colors;
+    }
+
+    .header-link-purple {
+        @apply hover:text-dracula-purple transition-colors;
+    }
+
+    .header-link-green {
+        @apply hover:text-dracula-green transition-colors;
+    }
+
+    /* ================= HERO ================= */
+    .hero-section {
+        @apply min-h-[70vh] flex flex-col justify-center;
+    }
+
+    .hero-greeting {
+        @apply font-mono text-dracula-green mb-4;
+    }
+
+    .hero-title {
+        @apply text-5xl md:text-7xl font-bold mb-4 text-dracula-fg;
+    }
+
+    .hero-subtitle {
+        @apply text-3xl md:text-5xl font-bold text-dracula-comment mb-8;
+    }
+
+    .hero-description {
+        @apply max-w-2xl text-lg text-dracula-fg/80 leading-relaxed mb-10;
+    }
+
+    .hero-actions {
+        @apply flex gap-4;
+    }
+
+    .hero-socials {
+        @apply flex gap-4 items-center ml-4;
+    }
+
+    .hero-social-link {
+        @apply text-dracula-comment hover:text-dracula-cyan transition-colors;
+    }
+
+    .btn-primary {
+        @apply flex items-center gap-2 bg-dracula-purple hover:bg-dracula-purple/80 text-dracula-bg font-bold px-6 py-3 rounded-lg transition-transform hover:scale-105;
+    }
+
+    /* ================= SKILLS ================= */
+    .skills-grid {
+        @apply flex flex-wrap gap-4;
+    }
+
+    .badge-skill {
+        @apply font-mono text-sm px-4 py-2 bg-dracula-current border border-dracula-comment/30 rounded-full text-dracula-cyan;
+    }
+
+    /* ================= PROJECTS ================= */
+    .projects-grid {
+        @apply grid md:grid-cols-2 gap-8;
+    }
+
+    .card-project {
+        @apply bg-dracula-current/40 border border-dracula-current rounded-xl p-6 hover:-translate-y-2 transition-transform duration-300 hover:shadow-xl hover:shadow-dracula-purple/10 flex flex-col;
+    }
+
+    .card-title {
+        @apply text-xl font-bold text-dracula-pink mb-3;
+    }
+
+    .card-desc {
+        @apply text-dracula-fg/80 text-sm mb-4;
+    }
+
+    .card-role-container {
+        @apply text-sm font-semibold text-dracula-comment mb-6;
+    }
+
+    .card-role {
+        @apply text-dracula-fg/70 font-normal;
+    }
+
+    .card-tech-container {
+        @apply flex flex-wrap gap-2 mt-auto;
+    }
+
+    .badge-tech {
+        @apply font-mono text-xs text-dracula-yellow bg-dracula-bg px-2 py-1 rounded;
+    }
+
+    /* ================= EXPERIENCE ================= */
+    .exp-list {
+        @apply space-y-12 border-l-2 border-dracula-current pl-6 ml-4;
+    }
+
+    .exp-item {
+        @apply relative;
+    }
+
+    .exp-dot {
+        @apply absolute -left-[35px] top-1 h-5 w-5 rounded-full bg-dracula-bg border-4 border-dracula-green;
+    }
+
+    .exp-role {
+        @apply text-xl font-bold text-dracula-fg;
+    }
+
+    .exp-company {
+        @apply text-dracula-cyan font-mono text-sm mb-4;
+    }
+
+    .exp-period {
+        @apply text-dracula-comment ml-2;
+    }
+
+    .exp-desc {
+        @apply list-disc list-inside space-y-2 text-dracula-fg/80 text-sm;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer-container {
+        @apply border-t border-dracula-current py-8 text-center text-dracula-comment font-mono text-sm;
+    }
+
+    .footer-tech {
+        @apply mt-2 text-xs;
+    }
 }

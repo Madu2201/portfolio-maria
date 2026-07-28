@@ -7,16 +7,14 @@ import { Footer } from './components/Footer';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-dracula-bg text-dracula-fg selection:bg-dracula-pink selection:text-white">
+    <div className="app-wrapper">
       <Header />
-
-      <main className="px-6 md:px-12 max-w-6xl mx-auto pt-32 pb-24 space-y-32">
+      <main className="main-content">
         <Hero />
         <Skills />
         <Projects />
         <Experience />
       </main>
-
       <Footer />
     </div>
   );

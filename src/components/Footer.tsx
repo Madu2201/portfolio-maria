@@ -1,10 +1,11 @@
 import { PERSONAL_INFO } from '../constants/portfolio';
+import UI_TEXTS from '../constants/ui';
 
 export function Footer() {
     return (
-        <footer className="border-t border-dracula-current py-8 text-center text-dracula-comment font-mono text-sm">
-            <p>Desenvolvido com 💜 por {PERSONAL_INFO.name}</p>
-            <p className="mt-2 text-xs">React • TypeScript • Tailwind CSS • Framer Motion</p>
+        <footer className="footer-container">
+            <p>{UI_TEXTS.footer.builtWith} {PERSONAL_INFO.name}</p>
+            <p className="footer-tech">{UI_TEXTS.footer.techStack}</p>
         </footer>
     );
 }
