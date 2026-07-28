@@ -9,6 +9,7 @@ export const UI_TEXTS = {
     hero: {
         greeting: 'Olá, mundo! Eu sou a',
         contactButton: 'Entrar em contato',
+        downloadButton: 'Baixar currículo',
     },
 
     sections: {

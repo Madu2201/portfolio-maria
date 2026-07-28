@@ -36,6 +36,14 @@
         @apply flex flex-col items-stretch gap-4 mb-5 sm:flex-row sm:items-center sm:flex-wrap;
     }
 
+    .hero-primary-actions {
+        @apply flex flex-col gap-3 sm:flex-row sm:items-center sm:flex-wrap;
+    }
+
+    .hero-download-link {
+        @apply inline-flex items-center justify-center gap-2 rounded-full border border-dracula-cyan/50 bg-dracula-cyan/20 px-4 py-2.5 text-sm font-semibold text-dracula-cyan transition-all hover:-translate-y-0.5 hover:border-dracula-pink hover:text-dracula-pink;
+    }
+
     .hero-contact-panel {
         @apply flex flex-col gap-2.5 w-full sm:flex-row sm:flex-wrap max-w-3xl rounded-2xl border border-dracula-current/60 bg-dracula-current/25 p-3 sm:p-4 shadow-lg shadow-dracula-purple/10;
     }
