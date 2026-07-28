@@ -1,0 +1,126 @@
+@layer components {
+    .app-wrapper {
+        @apply min-h-screen selection:bg-dracula-pink selection:text-white;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+    }
+
+    .app-wrapper::before {
+        content: '';
+        position: absolute;
+        inset: -10% -8% auto;
+        height: 38rem;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 90px 90px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+        opacity: 0.25;
+        pointer-events: none;
+        z-index: -2;
+    }
+
+    .app-wrapper::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 15% 20%, rgba(189, 147, 249, 0.20), transparent 24%),
+            radial-gradient(circle at 80% 12%, rgba(80, 250, 123, 0.16), transparent 22%),
+            radial-gradient(circle at 50% 80%, rgba(139, 233, 253, 0.11), transparent 24%);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .app-glow {
+        position: absolute;
+        width: 22rem;
+        height: 22rem;
+        border-radius: 9999px;
+        filter: blur(90px);
+        opacity: 0.28;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .app-glow-left {
+        top: 4rem;
+        left: -4rem;
+        background: rgba(189, 147, 249, 0.45);
+    }
+
+    .app-glow-right {
+        top: 10rem;
+        right: -6rem;
+        background: rgba(80, 250, 123, 0.32);
+    }
+
+    .main-content {
+        @apply px-4 sm:px-6 md:px-12 max-w-6xl mx-auto pt-24 sm:pt-32 pb-20 sm:pb-24 space-y-20 sm:space-y-32;
+        position: relative;
+        z-index: 1;
+    }
+
+    .section-title-container {
+        @apply flex items-center gap-3 sm:gap-4 mb-8 sm:mb-12 flex-wrap;
+    }
+
+    .section-title {
+        @apply text-2xl sm:text-3xl font-bold;
+    }
+
+    .section-divider {
+        @apply hidden sm:block h-[1px] bg-dracula-current flex-grow ml-2 sm:ml-4;
+    }
+
+    .header-nav {
+        @apply fixed top-0 w-full z-50 backdrop-blur-md bg-dracula-bg/80 border-b border-dracula-current px-4 sm:px-6 py-4;
+    }
+
+    .header-container {
+        @apply max-w-6xl mx-auto flex justify-between items-center gap-3 flex-wrap;
+    }
+
+    .header-logo {
+        @apply font-mono text-dracula-cyan font-bold text-lg sm:text-xl;
+    }
+
+    .header-links {
+        @apply flex flex-wrap items-center justify-end gap-3 sm:gap-6 font-mono text-xs sm:text-sm;
+    }
+
+    .header-link-pink {
+        @apply hover:text-dracula-pink transition-colors;
+    }
+
+    .header-link-purple {
+        @apply hover:text-dracula-purple transition-colors;
+    }
+
+    .header-link-green {
+        @apply hover:text-dracula-green transition-colors;
+    }
+
+    .header-link-cyan {
+        @apply hover:text-dracula-cyan transition-colors;
+    }
+
+    .btn-primary {
+        @apply flex items-center justify-center gap-2 bg-dracula-purple hover:bg-dracula-purple/80 text-dracula-bg font-bold px-6 py-3 rounded-lg transition-transform hover:scale-105 shadow-lg shadow-dracula-purple/20 w-full sm:w-auto;
+    }
+
+    .hero-socials {
+        @apply flex flex-wrap gap-3 items-center;
+    }
+
+    .hero-social-link {
+        @apply flex h-11 w-11 items-center justify-center rounded-full border border-dracula-comment/20 bg-dracula-current/40 text-dracula-comment shadow-sm transition-all hover:-translate-y-0.5 hover:border-dracula-cyan hover:text-dracula-cyan;
+    }
+
+    .hero-chevron {
+        @apply transition-transform duration-200;
+    }
+
+    .hero-chevron.open {
+        @apply rotate-180;
+    }
+}

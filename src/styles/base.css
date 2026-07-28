@@ -1,0 +1,48 @@
+:root {
+    --dracula-bg: #282a36;
+    --dracula-current: #44475a;
+    --dracula-fg: #f8f8f2;
+    --dracula-comment: #6272a4;
+    --dracula-cyan: #8be9fd;
+    --dracula-green: #50fa7b;
+    --dracula-pink: #ff79c6;
+    --dracula-purple: #bd93f9;
+    --dracula-yellow: #f1fa8c;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-margin-top: 6rem;
+}
+
+body {
+    @apply bg-dracula-bg text-dracula-fg font-sans antialiased overflow-x-hidden;
+    min-height: 100vh;
+    background-image:
+        radial-gradient(circle at top left, rgba(189, 147, 249, 0.16), transparent 28%),
+        radial-gradient(circle at 85% 10%, rgba(80, 250, 123, 0.15), transparent 24%),
+        linear-gradient(135deg, #1c1f2c 0%, #282a36 45%, #131521 100%);
+}
+
+::selection {
+    @apply bg-dracula-pink text-white;
+}
+
+::-webkit-scrollbar {
+    @apply w-2;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-dracula-bg;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-dracula-current rounded-md;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-dracula-comment;
+}

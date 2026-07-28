@@ -1,0 +1,11 @@
+@layer components {
+    .skills-grid {
+        @apply flex flex-wrap gap-3 sm:gap-4;
+    }
+
+    .badge-skill {
+        @apply font-mono text-xs sm:text-sm px-3 sm:px-4 py-2 bg-dracula-current/70 border border-dracula-comment/30 rounded-full text-dracula-cyan;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+}

@@ -1,0 +1,9 @@
+@layer components {
+    .footer-container {
+        @apply border-t border-dracula-current py-8 text-center text-dracula-comment font-mono text-sm;
+    }
+
+    .footer-tech {
+        @apply mt-2 text-xs;
+    }
+}
