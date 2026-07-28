@@ -6,6 +6,9 @@ export const PERSONAL_INFO = {
     about: "Estudante de Análise e Desenvolvimento de Sistemas (ADS), determinada e apaixonada por tecnologia. Possuo boa comunicação, capacidade de organização e facilidade para aprender novas ferramentas. Busco aplicar meus conhecimentos técnicos, contribuir com soluções inovadoras e evoluir como desenvolvedora.",
     email: "dudacsantos450@gmail.com",
     location: "Penha - Rio de Janeiro/RJ",
+    phones: ["+55 (21) 98676-9592", "+55 (21) 98893-6456"],
+    linkedin: "https://www.linkedin.com/in/maria-eduarda-de-almeida-dos-santos-834930238",
+    instagram: "https://www.instagram.com/madu_a_santos",
 };
 
 export const SKILLS = [

@@ -118,23 +118,79 @@ body {
     }
 
     .hero-description {
-        @apply max-w-2xl text-lg text-dracula-fg/80 leading-relaxed mb-10;
+        @apply max-w-2xl text-lg text-dracula-fg/80 leading-relaxed mb-4;
+    }
+
+    .hero-location {
+        @apply mb-10 inline-flex items-center gap-2 rounded-full border border-dracula-current/50 bg-dracula-current/20 px-4 py-2 text-sm text-dracula-cyan;
     }
 
     .hero-actions {
-        @apply flex gap-4;
+        @apply flex flex-wrap items-center gap-4 mb-6;
     }
 
     .hero-socials {
-        @apply flex gap-4 items-center ml-4;
+        @apply flex gap-3 items-center;
     }
 
     .hero-social-link {
-        @apply text-dracula-comment hover:text-dracula-cyan transition-colors;
+        @apply flex h-11 w-11 items-center justify-center rounded-full border border-dracula-comment/20 bg-dracula-current/40 text-dracula-comment shadow-sm transition-all hover:-translate-y-0.5 hover:border-dracula-cyan hover:text-dracula-cyan;
+    }
+
+    .hero-chevron {
+        @apply transition-transform duration-200;
+    }
+
+    .hero-chevron.open {
+        @apply rotate-180;
+    }
+
+    .hero-contact-panel {
+        @apply flex flex-wrap gap-3 max-w-3xl rounded-2xl border border-dracula-current/60 bg-dracula-current/25 p-4 shadow-lg shadow-dracula-purple/10;
+    }
+
+    .hero-contact-pill {
+        @apply inline-flex items-center gap-2 rounded-full border border-dracula-current/60 bg-dracula-current/40 px-4 py-2 text-sm text-dracula-fg/90 transition-all hover:-translate-y-0.5 hover:border-dracula-pink hover:text-dracula-pink;
+    }
+
+    .hero-contact-pill-static {
+        @apply cursor-default;
+    }
+
+    .hero-confirm-overlay {
+        @apply fixed inset-0 z-50 flex items-center justify-center bg-dracula-bg/70 px-4 backdrop-blur-sm;
+    }
+
+    .hero-confirm-card {
+        @apply w-full max-w-md rounded-2xl border border-dracula-current/60 bg-dracula-current/90 p-6 shadow-2xl shadow-dracula-purple/20;
+    }
+
+    .hero-confirm-title {
+        @apply text-lg font-semibold text-dracula-fg mb-2;
+    }
+
+    .hero-confirm-text {
+        @apply text-sm text-dracula-comment mb-6;
+    }
+
+    .hero-confirm-actions {
+        @apply flex justify-end gap-3;
+    }
+
+    .hero-confirm-btn {
+        @apply rounded-lg px-4 py-2 text-sm font-medium transition-colors;
+    }
+
+    .hero-confirm-btn-secondary {
+        @apply bg-dracula-current text-dracula-comment hover:bg-dracula-current/80;
+    }
+
+    .hero-confirm-btn-primary {
+        @apply bg-dracula-purple text-dracula-bg hover:bg-dracula-purple/80;
     }
 
     .btn-primary {
-        @apply flex items-center gap-2 bg-dracula-purple hover:bg-dracula-purple/80 text-dracula-bg font-bold px-6 py-3 rounded-lg transition-transform hover:scale-105;
+        @apply flex items-center gap-2 bg-dracula-purple hover:bg-dracula-purple/80 text-dracula-bg font-bold px-6 py-3 rounded-lg transition-transform hover:scale-105 shadow-lg shadow-dracula-purple/20;
     }
 
     /* ================= SKILLS ================= */
