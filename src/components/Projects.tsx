@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Code2 } from 'lucide-react';
 import { PROJECTS } from '../constants/portfolio';
 import UI_TEXTS from '../constants/ui';
-import { staggerContainer, cardVariants } from '../utils/animations';
+import { staggerContainer, revealBlur } from '../utils/animations';
 
 export function Projects() {
     return (
@@ -21,7 +21,17 @@ export function Projects() {
 
             <div className="projects-grid">
                 {PROJECTS.map((project, index) => (
-                    <motion.div key={index} variants={cardVariants} className="card-project" whileHover="hover" whileTap="tap">
+                    <motion.div
+                        key={index}
+                        variants={revealBlur}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.25 }}
+                        transition={{ delay: index * 0.06 }}
+                        className="card-project"
+                        whileHover={{ y: -4, scale: 1.01, transition: { duration: 0.2 } }}
+                        whileTap={{ scale: 0.985 }}
+                    >
                         <h4 className="card-title">{project.title}</h4>
                         <p className="card-desc">{project.description}</p>
                         <p className="card-role-container">

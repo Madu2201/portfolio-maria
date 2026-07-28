@@ -1,6 +1,7 @@
 export const UI_TEXTS = {
     nav: {
         about: './sobre',
+        tech: './tech',
         projects: './projetos',
         experience: './experiência',
     },

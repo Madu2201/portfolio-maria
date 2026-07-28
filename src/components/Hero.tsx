@@ -8,17 +8,9 @@ import { fadeInUp, staggerContainer, btnVariants } from '../utils/animations';
 
 export function Hero() {
     const [isContactOpen, setIsContactOpen] = useState(false);
-    const [confirmTarget, setConfirmTarget] = useState<{ type: 'email' | 'linkedin' | 'instagram'; url: string } | null>(null);
 
-    const confirmNavigation = (type: 'email' | 'linkedin' | 'instagram', url: string) => {
-        setConfirmTarget({ type, url });
-    };
-
-    const handleConfirm = () => {
-        if (!confirmTarget) return;
-
-        window.open(confirmTarget.url, '_blank', 'noopener,noreferrer');
-        setConfirmTarget(null);
+    const handleExternalNavigation = (url: string) => {
+        window.open(url, '_blank', 'noopener,noreferrer');
     };
 
     return (
@@ -29,18 +21,24 @@ export function Hero() {
             variants={staggerContainer}
             className="hero-section"
         >
-            <motion.div variants={fadeInUp}>
-                <p className="hero-greeting">{UI_TEXTS.hero.greeting}</p>
-                <h1 className="hero-title">{PERSONAL_INFO.name}.</h1>
-                <h2 className="hero-subtitle">{PERSONAL_INFO.role}</h2>
-                <p className="hero-description">{PERSONAL_INFO.about}</p>
-                <div className="hero-location">
-                    <MapPin size={16} />
-                    <span>{PERSONAL_INFO.location}</span>
-                </div>
-            </motion.div>
+            <motion.div
+                initial={{ opacity: 0, y: 24, filter: 'blur(18px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.7, ease: 'easeOut' }}
+                className="hero-shell"
+            >
+                <motion.div variants={fadeInUp}>
+                    <p className="hero-greeting">{UI_TEXTS.hero.greeting}</p>
+                    <h1 className="hero-title">{PERSONAL_INFO.name}.</h1>
+                    <h2 className="hero-subtitle">{PERSONAL_INFO.role}</h2>
+                    <p className="hero-description">{PERSONAL_INFO.about}</p>
+                    <div className="hero-location">
+                        <MapPin size={16} />
+                        <span>{PERSONAL_INFO.location}</span>
+                    </div>
+                </motion.div>
 
-            <motion.div variants={fadeInUp} className="hero-actions">
+                <motion.div variants={fadeInUp} className="hero-actions">
                 <motion.button
                     type="button"
                     className="btn-primary"
@@ -53,29 +51,29 @@ export function Hero() {
                     <ChevronDown size={18} className={`hero-chevron ${isContactOpen ? 'open' : ''}`} />
                 </motion.button>
 
-                <div className="hero-socials">
-                    <button type="button" onClick={() => confirmNavigation('linkedin', PERSONAL_INFO.linkedin)} className="hero-social-link" aria-label="LinkedIn">
-                        <FaLinkedin size={20} />
-                    </button>
-                    <button type="button" onClick={() => confirmNavigation('instagram', PERSONAL_INFO.instagram)} className="hero-social-link" aria-label="Instagram">
-                        <FaInstagram size={20} />
-                    </button>
-                </div>
-            </motion.div>
+                    <div className="hero-socials">
+                        <button type="button" onClick={() => handleExternalNavigation(PERSONAL_INFO.linkedin)} className="hero-social-link" aria-label="LinkedIn">
+                            <FaLinkedin size={20} />
+                        </button>
+                        <button type="button" onClick={() => handleExternalNavigation(PERSONAL_INFO.instagram)} className="hero-social-link" aria-label="Instagram">
+                            <FaInstagram size={20} />
+                        </button>
+                    </div>
+                </motion.div>
 
-            <AnimatePresence>
+                <AnimatePresence>
                 {isContactOpen && (
                     <motion.div
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.2 }}
+                        initial={{ opacity: 0, y: -8, filter: 'blur(8px)' }}
+                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        exit={{ opacity: 0, y: -8, filter: 'blur(8px)' }}
+                        transition={{ duration: 0.25, ease: 'easeOut' }}
                         className="hero-contact-panel"
                     >
-                        <button type="button" onClick={() => confirmNavigation('email', `mailto:${PERSONAL_INFO.email}`)} className="hero-contact-pill">
+                        <a href={`mailto:${PERSONAL_INFO.email}`} className="hero-contact-pill">
                             <Mail size={16} />
                             <span>{PERSONAL_INFO.email}</span>
-                        </button>
+                        </a>
                         {PERSONAL_INFO.phones.map((phone) => (
                             <a key={phone} href={`tel:${phone.replace(/[^\d+]/g, '')}`} className="hero-contact-pill">
                                 <Phone size={16} />
@@ -86,38 +84,7 @@ export function Hero() {
                 )}
             </AnimatePresence>
 
-            <AnimatePresence>
-                {confirmTarget && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="hero-confirm-overlay"
-                    >
-                        <motion.div
-                            initial={{ y: 20, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            exit={{ y: 20, opacity: 0 }}
-                            className="hero-confirm-card"
-                        >
-                            <p className="hero-confirm-title">Deseja abrir esse link?</p>
-                            <p className="hero-confirm-text">
-                                {confirmTarget.type === 'email'
-                                    ? 'Isso abrirá o seu cliente de e-mail.'
-                                    : 'Isso abrirá sua página externa em uma nova aba.'}
-                            </p>
-                            <div className="hero-confirm-actions">
-                                <button type="button" className="hero-confirm-btn hero-confirm-btn-secondary" onClick={() => setConfirmTarget(null)}>
-                                    Cancelar
-                                </button>
-                                <button type="button" className="hero-confirm-btn hero-confirm-btn-primary" onClick={handleConfirm}>
-                                    Confirmar
-                                </button>
-                            </div>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            </motion.div>
         </motion.section>
     );
 }

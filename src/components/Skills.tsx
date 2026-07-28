@@ -2,11 +2,12 @@ import { motion } from 'framer-motion';
 import { Terminal } from 'lucide-react';
 import { SKILLS } from '../constants/portfolio';
 import UI_TEXTS from '../constants/ui';
-import { staggerContainer, badgeVariants } from '../utils/animations';
+import { staggerContainer, techReveal } from '../utils/animations';
 
 export function Skills() {
     return (
         <motion.section
+            id="tech"
             className="skills-section"
             initial="hidden"
             whileInView="visible"
@@ -21,7 +22,17 @@ export function Skills() {
 
             <div className="skills-grid">
                 {SKILLS.map((skill, index) => (
-                    <motion.span key={index} variants={badgeVariants} className="badge-skill" whileHover="hover" whileTap="tap">
+                    <motion.span
+                        key={index}
+                        variants={techReveal}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.4 }}
+                        transition={{ delay: index * 0.05 }}
+                        className="badge-skill"
+                        whileHover={{ scale: 1.03, y: -2 }}
+                        whileTap={{ scale: 0.97 }}
+                    >
                         {skill}
                     </motion.span>
                 ))}

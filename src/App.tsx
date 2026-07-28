@@ -8,6 +8,8 @@ import { Footer } from './components/Footer';
 export default function App() {
   return (
     <div className="app-wrapper">
+      <div className="app-glow app-glow-left" />
+      <div className="app-glow app-glow-right" />
       <Header />
       <main className="main-content">
         <Hero />

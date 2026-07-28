@@ -26,6 +26,11 @@ html {
 
 body {
     @apply bg-dracula-bg text-dracula-fg font-sans antialiased overflow-x-hidden;
+    min-height: 100vh;
+    background-image:
+        radial-gradient(circle at top left, rgba(189, 147, 249, 0.16), transparent 28%),
+        radial-gradient(circle at 85% 10%, rgba(80, 250, 123, 0.15), transparent 24%),
+        linear-gradient(135deg, #1c1f2c 0%, #282a36 45%, #131521 100%);
 }
 
 ::selection {
@@ -53,10 +58,63 @@ body {
     /* ================= APP & LAYOUT ================= */
     .app-wrapper {
         @apply min-h-screen selection:bg-dracula-pink selection:text-white;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+    }
+
+    .app-wrapper::before {
+        content: '';
+        position: absolute;
+        inset: -10% -8% auto;
+        height: 38rem;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 90px 90px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+        opacity: 0.25;
+        pointer-events: none;
+        z-index: -2;
+    }
+
+    .app-wrapper::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 15% 20%, rgba(189, 147, 249, 0.20), transparent 24%),
+            radial-gradient(circle at 80% 12%, rgba(80, 250, 123, 0.16), transparent 22%),
+            radial-gradient(circle at 50% 80%, rgba(139, 233, 253, 0.11), transparent 24%);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .app-glow {
+        position: absolute;
+        width: 22rem;
+        height: 22rem;
+        border-radius: 9999px;
+        filter: blur(90px);
+        opacity: 0.28;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .app-glow-left {
+        top: 4rem;
+        left: -4rem;
+        background: rgba(189, 147, 249, 0.45);
+    }
+
+    .app-glow-right {
+        top: 10rem;
+        right: -6rem;
+        background: rgba(80, 250, 123, 0.32);
     }
 
     .main-content {
         @apply px-6 md:px-12 max-w-6xl mx-auto pt-32 pb-24 space-y-32;
+        position: relative;
+        z-index: 1;
     }
 
     .section-title-container {
@@ -100,9 +158,20 @@ body {
         @apply hover:text-dracula-green transition-colors;
     }
 
+    .header-link-cyan {
+        @apply hover:text-dracula-cyan transition-colors;
+    }
+
     /* ================= HERO ================= */
     .hero-section {
         @apply min-h-[70vh] flex flex-col justify-center;
+    }
+
+    .hero-shell {
+        position: relative;
+        overflow: hidden;
+        padding: 2.25rem 0;
+        background: transparent;
     }
 
     .hero-greeting {
@@ -111,6 +180,7 @@ body {
 
     .hero-title {
         @apply text-5xl md:text-7xl font-bold mb-4 text-dracula-fg;
+        text-shadow: 0 0 24px rgba(139, 233, 253, 0.18);
     }
 
     .hero-subtitle {
@@ -123,6 +193,7 @@ body {
 
     .hero-location {
         @apply mb-10 inline-flex items-center gap-2 rounded-full border border-dracula-current/50 bg-dracula-current/20 px-4 py-2 text-sm text-dracula-cyan;
+        backdrop-filter: blur(10px);
     }
 
     .hero-actions {
@@ -147,6 +218,7 @@ body {
 
     .hero-contact-panel {
         @apply flex flex-wrap gap-3 max-w-3xl rounded-2xl border border-dracula-current/60 bg-dracula-current/25 p-4 shadow-lg shadow-dracula-purple/10;
+        backdrop-filter: blur(14px);
     }
 
     .hero-contact-pill {
@@ -158,11 +230,16 @@ body {
     }
 
     .hero-confirm-overlay {
-        @apply fixed inset-0 z-50 flex items-center justify-center bg-dracula-bg/70 px-4 backdrop-blur-sm;
+        @apply fixed inset-0 z-50 flex items-center justify-center px-4;
+        background: rgba(8, 10, 18, 0.78);
+        backdrop-filter: blur(18px) saturate(120%);
+        -webkit-backdrop-filter: blur(18px) saturate(120%);
     }
 
     .hero-confirm-card {
-        @apply w-full max-w-md rounded-2xl border border-dracula-current/60 bg-dracula-current/90 p-6 shadow-2xl shadow-dracula-purple/20;
+        @apply w-full max-w-md rounded-2xl border border-dracula-current/60 p-6 shadow-2xl shadow-dracula-purple/20;
+        background: linear-gradient(135deg, rgba(68, 71, 90, 0.94), rgba(40, 42, 54, 0.96));
+        backdrop-filter: blur(12px);
     }
 
     .hero-confirm-title {
@@ -199,7 +276,9 @@ body {
     }
 
     .badge-skill {
-        @apply font-mono text-sm px-4 py-2 bg-dracula-current border border-dracula-comment/30 rounded-full text-dracula-cyan;
+        @apply font-mono text-sm px-4 py-2 bg-dracula-current/70 border border-dracula-comment/30 rounded-full text-dracula-cyan;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
     }
 
     /* ================= PROJECTS ================= */
@@ -209,6 +288,8 @@ body {
 
     .card-project {
         @apply bg-dracula-current/40 border border-dracula-current rounded-xl p-6 hover:-translate-y-2 transition-transform duration-300 hover:shadow-xl hover:shadow-dracula-purple/10 flex flex-col;
+        background: linear-gradient(135deg, rgba(68, 71, 90, 0.42), rgba(40, 42, 54, 0.78));
+        backdrop-filter: blur(14px);
     }
 
     .card-title {
